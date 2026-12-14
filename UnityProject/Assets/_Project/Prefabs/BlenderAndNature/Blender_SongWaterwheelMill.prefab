@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5647996233666934074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 174571971429012450}
+  m_Layer: 0
+  m_Name: Blender_SongWaterwheelMill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &174571971429012450
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5647996233666934074}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6861613522980735855}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6391698966642551940
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 174571971429012450}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.87592787
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.87592787
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.87592787
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.13084336
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.39416778
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 603f2213c75a57c4bbf9c764a8bb7caa, type: 2}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6ca6d66436ae92948b04b107d89d8649, type: 2}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2aa799b85165fe844bc89b1145b1f958, type: 2}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bfb9d0178bf22ad4a8d944a7545b9fcf, type: 2}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 41055b8895dcdd24bb01589c0dc9b935, type: 2}
+    - target: {fileID: -8014138303661320052, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1168772b533a35946964e4db190e22fc, type: 2}
+    - target: {fileID: -6210884818839520781, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2aa799b85165fe844bc89b1145b1f958, type: 2}
+    - target: {fileID: -6210884818839520781, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1168772b533a35946964e4db190e22fc, type: 2}
+    - target: {fileID: 919132149155446097, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      propertyPath: m_Name
+      value: Blender_SongWaterwheelMill
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -7124229143448503659, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 664318240902438855}
+  m_SourcePrefab: {fileID: 100100000, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+--- !u!1 &5013147463082694161 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7124229143448503659, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+  m_PrefabInstance: {fileID: 6391698966642551940}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &664318240902438855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5013147463082694161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1dde9bf8bd48e943a84d6540fabe3c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FrontierBastion.Runtime::FrontierBastion.Simulation.WaterwheelRotator
+  localAxis: {x: 1, y: 0, z: 0}
+  degreesPerSecond: 28
+--- !u!4 &6861613522980735855 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7be7d606389b526448d69c1ea861400b, type: 3}
+  m_PrefabInstance: {fileID: 6391698966642551940}
+  m_PrefabAsset: {fileID: 0}

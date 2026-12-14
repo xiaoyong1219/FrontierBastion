@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09decc3b4d4783649b2c3494623769ea, type: 3}
+  m_Name: VisualAssetCatalog
+  m_EditorClassIdentifier: FrontierBastion.Runtime::FrontierBastion.Core.VisualAssetCatalog
+  mountedHeroPrefab: {fileID: 6312820267661567242, guid: 02fe99e4ed263d348beae550039b5cdf, type: 3}
+  frontierModaoSoldierPrefab: {fileID: 7279164713904765676, guid: 64304207b1045354b88fb9c46cdc4efb, type: 3}
+  frontierCrossbowSoldierPrefab: {fileID: 2741177222731465543, guid: 16b3df080875c8b47971e20799f6e3d9, type: 3}
+  northernCavalrySoldierPrefab: {fileID: 7965734195512267092, guid: 2761755cc84c8ae4eb62196fdf6f4baf, type: 3}
+  peasantWorkerPrefab: {fileID: 0}
+  songGatehousePrefab: {fileID: 6612264721020856668, guid: 91ffd7cc27e406d4fa820e70cd0107cb, type: 3}
+  warmthBrazierPrefab: {fileID: 2539297383381789223, guid: 13ab82cac9086164fb01e66c705832de, type: 3}
+  deepStoneWellPrefab: {fileID: 4030145715711653833, guid: b7617c34374f1a84997ca9433adfedcf, type: 3}
+  fireWatchtowerPrefab: {fileID: 8863211922778467412, guid: 6574e6c1302e29f49ac3336f188ecf0f, type: 3}
+  farmlandPrefab: {fileID: 0}
+  infirmaryPrefab: {fileID: 7521911900277430952, guid: ad9620f980a66074f918b1fcc81958d4, type: 3}
+  snowPineTreePrefab: {fileID: 1625735890588101812, guid: f3b4e5f5a8f43ee43ac267346c81cc40, type: 3}
+  autumnGoldenTreePrefab: {fileID: 4068955242428289496, guid: b36140a9e34ef6d43a6b44c069bbd0ae, type: 3}
+  autumnCrimsonTreePrefab: {fileID: 5383560788424687096, guid: 3e250a61e2949ae468ae0b469a6c6d6a, type: 3}
+  stoneArchBridgePrefab: {fileID: 6424334134580083825, guid: ea91cac7fb92973428e6c437cebd40e2, type: 3}
+  waterwheelMillPrefab: {fileID: 5647996233666934074, guid: 2eab86f7239d75a4cb06a8e526cfbb3d, type: 3}
+  courtyardHousePrefab: {fileID: 4110286899033010089, guid: c7ba759495090144ab18fac6c1777bc4, type: 3}

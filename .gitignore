@@ -1,0 +1,73 @@
+# ========================
+# Unity 6 Generated & Cache
+# ========================
+UnityProject/[Ll]ibrary/
+UnityProject/[Tt]emp/
+UnityProject/[Oo]bj/
+UnityProject/[Bb]uild/
+UnityProject/[Bb]uilds/
+UnityProject/[Ll]ogs/
+UnityProject/[Uu]ser[Ss]ettings/
+UnityProject/[Mm]emoryCaptures/
+UnityProject/[Rr]ecordings/
+UnityProject/.vs/
+UnityProject/.idea/
+UnityProject/.vscode/
+UnityProject/Assets/AssetStoreTools*
+UnityProject/Assets/AddressableAssetsData/*/*.bin*
+UnityProject/Assets/StreamingAssets/aa.meta
+UnityProject/Assets/StreamingAssets/aa/*
+UnityProject/*.csproj
+UnityProject/*.unityproj
+UnityProject/*.sln
+UnityProject/*.suo
+UnityProject/*.tmp
+UnityProject/*.user
+UnityProject/*.userprefs
+UnityProject/*.pidb
+UnityProject/*.booproj
+UnityProject/*.svd
+UnityProject/*.pdb
+UnityProject/*.mdb
+UnityProject/*.opendb
+UnityProject/*.VC.db
+UnityProject/*.pidb.meta
+UnityProject/*.pdb.meta
+UnityProject/*.mdb.meta
+UnityProject/sysinfo.txt
+UnityProject/*.apk
+UnityProject/*.aab
+UnityProject/*.unitypackage
+UnityProject/*.app
+UnityProject/crashlytics-build.properties
+
+# ========================
+# Local Tooling & Raw Backups
+# ========================
+Tools/Blender/
+Tools/mcp-unity/
+ArtRaw/
+
+# ========================
+# Oversized Raw Source FBXs & 4K Binary Media Caches (keep repo lean & fast to clone/push)
+# ========================
+UnityProject/Assets/_Recovery/
+UnityProject/Assets/_Recovery.meta
+UnityProject/Assets/_Project/Models/PolyHavenNature/
+UnityProject/Assets/_Project/Models/Hunyuan3D/*.fbx
+UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/
+UnityProject/Assets/_Project/GeneratedArt/HDRI/
+UnityProject/Assets/_Project/GeneratedArt/PBR/
+
+# ========================
+# OS & Editor Junk
+# ========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.bak
+*.swp
+__pycache__/
+*.pyc
+.env

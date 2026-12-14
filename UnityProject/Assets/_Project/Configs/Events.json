@@ -1,0 +1,350 @@
+[
+  {
+    "event_id": "EVT_001_SNOW_KNOCK",
+    "title": "寒夜敲门声",
+    "description": "风雪交加，三十余名衣衫褴褛的逃难百姓跪在吊桥外哭喊求救，其中多是妇孺与染病老人。此时城内余粮仅够守军吃五天，一旦开城，不仅粮食见底，还可能混入北境细作。",
+    "trigger_conditions": {
+      "day_range": [8, 25],
+      "max_food": 150,
+      "forbidden_flags": ["EVT_001_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_OPEN_GATE",
+        "label": "开城全数收容，分食军粮",
+        "resource_delta": { "food": -80, "morale": 18, "population": 15 },
+        "hero_affinity_delta": { "HERO_GENERAL": 10, "HERO_SPY": -5 },
+        "set_flags": ["EVT_001_DONE", "REFUGEES_ACCEPTED"],
+        "schedule_delayed_event": {
+          "event_id": "EVT_001B_SPY_ARSON",
+          "delay_days": 3,
+          "probability": 0.3
+        }
+      },
+      {
+        "choice_id": "C2_ONLY_CRAFTSMEN",
+        "label": "只放青壮年工匠入关，老弱拒之门外",
+        "resource_delta": { "morale": -15, "population": 6 },
+        "hero_affinity_delta": { "HERO_GENERAL": -12 },
+        "set_flags": ["EVT_001_DONE"]
+      },
+      {
+        "choice_id": "C3_DRIVE_AWAY",
+        "label": "鸣镝驱离，紧闭关门",
+        "resource_delta": { "morale": -25 },
+        "set_flags": ["EVT_001_DONE"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_001B_SPY_ARSON",
+    "title": "细作夜纵猛火",
+    "description": "三日前收容的流民中果然混有北境细作！今夜趁风高物燥，潜入中层关厢粮仓附近点燃引火油囊，火势正顺风蔓延！",
+    "trigger_conditions": {
+      "delayed_only": true,
+      "required_flags": ["REFUGEES_ACCEPTED"],
+      "forbidden_flags": ["EVT_001B_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_DEPLOY_FIREWATCH",
+        "label": "紧急调动潜火兵提桶扑救，严查细作",
+        "resource_delta": { "food": -25, "morale": -5 },
+        "hero_affinity_delta": { "HERO_SPY": 8 },
+        "set_flags": ["EVT_001B_DONE", "SPY_ARSON_CONTAINED"],
+        "spatial_influence": {
+          "layer": "FireHazard",
+          "world_center": [128, 0, 128],
+          "world_radius": 24,
+          "delta_center_value": 65
+        }
+      },
+      {
+        "choice_id": "C2_DEMOLISH_FIREBREAK",
+        "label": "忍痛拆毁相邻木屋隔断火线",
+        "resource_delta": { "wood": -35, "morale": -10 },
+        "hero_affinity_delta": { "HERO_GENERAL": 5 },
+        "set_flags": ["EVT_001B_DONE", "FIREBREAK_DEMOLISHED"],
+        "spatial_influence": {
+          "layer": "FireHazard",
+          "world_center": [128, 0, 128],
+          "world_radius": 16,
+          "delta_center_value": 30
+        }
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_002_IMPERIAL_ENVOY",
+    "title": "钦差索图",
+    "description": "京城派来的监军太监在工坊见识了改良连发神臂弩的威力，当晚暗示若献上图纸与精钢便为你请功；否则参你一本“私造禁器、意图不轨”。",
+    "trigger_conditions": {
+      "min_day": 20,
+      "min_suspicion": 35,
+      "required_tech": "TECH_REPEATING_CROSSBOW",
+      "forbidden_flags": ["EVT_002_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_GIVE_REAL_BLUEPRINT",
+        "label": "交出真图纸与两箱精钢",
+        "resource_delta": { "refined_steel": -50, "suspicion": -20, "morale": -10 },
+        "set_flags": ["EVT_002_DONE", "ENEMY_HAS_CROSSBOW_TECH"]
+      },
+      {
+        "choice_id": "C2_FAKE_BLUEPRINT_BRIBE",
+        "label": "奉上重金与暗藏缺陷的假图纸",
+        "resource_delta": { "silver": -400, "suspicion": -10 },
+        "hero_affinity_delta": { "HERO_SPY": 15 },
+        "set_flags": ["EVT_002_DONE"]
+      },
+      {
+        "choice_id": "C3_DETAIN_ENVOY",
+        "label": "严词拒绝，软禁监军",
+        "resource_delta": { "suspicion": 30, "morale": 12 },
+        "hero_affinity_delta": { "HERO_ARTIFICER": 15 },
+        "set_flags": ["EVT_002_DONE", "ENVOY_DETAINED"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_003_MEDICINE_TRIAL",
+    "title": "试药之痛",
+    "description": "关内爆发军营热病，现有草药已尽。鬼谷毒医拿出一份来自《天工残卷》的以毒攻毒猛药方，但未经人体试药。监牢里正好关着十名北境俘虏。",
+    "trigger_conditions": {
+      "min_day": 35,
+      "min_wounded": 10,
+      "forbidden_flags": ["EVT_003_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_PRISONER_TRIAL",
+        "label": "用北境俘虏活体试药",
+        "resource_delta": { "morale": -10, "wounded": -10 },
+        "hero_affinity_delta": { "HERO_GENERAL": -15, "HERO_DOCTOR": 10 },
+        "set_flags": ["EVT_003_DONE"]
+      },
+      {
+        "choice_id": "C2_DOCTOR_SELF_TRIAL",
+        "label": "毒医亲自以身试药（重伤卧床10天）",
+        "resource_delta": { "wounded": -10 },
+        "hero_affinity_delta": { "HERO_DOCTOR": 20, "HERO_GENERAL": 15 },
+        "set_flags": ["EVT_003_DONE", "DOCTOR_INJURED_10D"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_004_AMP_SURGERY",
+    "title": "断臂求生",
+    "description": "重甲陌刀将为死守瓮城缺口左臂重伤坏疽。鬼谷毒医表示：若立刻斩断左臂可保命但再也举不起玄铁盾；若消耗1枚【上古天工核心】重塑机关义肢，或可逆天改命。",
+    "trigger_conditions": {
+      "post_battle": true,
+      "required_flags": ["GENERAL_CRITICAL_INJURY"],
+      "forbidden_flags": ["EVT_004_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_USE_CORE_PROSTHETIC",
+        "label": "消耗1枚【天工核心】为其重塑机关铁臂",
+        "resource_delta": { "cores_left": -1 },
+        "hero_affinity_delta": { "HERO_GENERAL": 30 },
+        "set_flags": ["EVT_004_DONE", "GENERAL_MECHANICAL_ARM"]
+      },
+      {
+        "choice_id": "C2_AMPUTATE",
+        "label": "含泪断臂保命（转职为兵营教头）",
+        "hero_affinity_delta": { "HERO_GENERAL": 5 },
+        "set_flags": ["EVT_004_DONE", "GENERAL_AMPUTATED"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_005_SCORCHED_EARTH",
+    "title": "绝境焚城计",
+    "description": "第330天，北境十万铁骑已过黑水河。关内粮草火油见底，神机火器娘提议将中层天工坊与下游民居灌满猛火油，诱敌深入后引爆整座外城同归于尽。",
+    "trigger_conditions": {
+      "day_range": [330, 330],
+      "forbidden_flags": ["EVT_005_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_BURN_OUTER_CITY",
+        "label": "批准焦土焚城计（摧毁外城，决战直接炸毁40%敌军）",
+        "resource_delta": { "morale": -35 },
+        "set_flags": ["EVT_005_DONE", "OUTER_CITY_SCORCHED"],
+        "spatial_influence": {
+          "layer": "FireHazard",
+          "world_center": [128, 0, 128],
+          "world_radius": 45,
+          "delta_center_value": 90
+        }
+      },
+      {
+        "choice_id": "C2_OVERLOAD_ALL_CORES",
+        "label": "拒绝焚城，决战启动全部剩余【天工核心】超载",
+        "resource_delta": { "morale": 15 },
+        "set_flags": ["EVT_005_DONE", "ALL_CORES_OVERLOAD_READY"]
+      },
+      {
+        "choice_id": "C3_WESTWARD_EXODUS",
+        "label": "启动【火种西迁】撤离准备",
+        "set_flags": ["EVT_005_DONE", "EXODUS_ROUTE_ACTIVE"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_006_FIRST_SUNSET_OATH",
+    "title": "残阳祭旗",
+    "description": "落日如血，朔风卷雪掠过雁门城头。新调入关的镇北陌刀甲士与关内民夫彼此戒备，重甲陌刀将提议趁残阳开坛祭旗、杀羊犒军，定下军民同心的血誓。",
+    "trigger_conditions": {
+      "day_range": [1, 7],
+      "forbidden_flags": ["EVT_006_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_BLOOD_OATH_FEAST",
+        "label": "开仓犒赏三军与百姓，残阳下共立守关血誓",
+        "resource_delta": { "food": -30, "morale": 14 },
+        "hero_affinity_delta": { "HERO_GENERAL": 12, "HERO_MASTER": 8 },
+        "set_flags": ["EVT_006_DONE", "FRONTIER_OATH_SWORN"]
+      },
+      {
+        "choice_id": "C2_STRICT_RATION_DRILL",
+        "label": "严令节粮备战，只饮烈酒三碗便登城演武",
+        "resource_delta": { "charcoal": -10, "refined_steel": 15, "morale": 5 },
+        "hero_affinity_delta": { "HERO_ARTIFICER": 10 },
+        "set_flags": ["EVT_006_DONE"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_007_CARAVAN_SMUGGLERS",
+    "title": "雪谷驼商",
+    "description": "一支西域驼队冒死翻越绝壁小道来到瓮城外，愿用大批精钢、猛火油与上等木炭换取关内官印通关文牒。暗夜密探低声警示：这批货里恐夹带北境探马的密信。",
+    "trigger_conditions": {
+      "day_range": [26, 65],
+      "forbidden_flags": ["EVT_007_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_TRADE_SILVER",
+        "label": "以银两公买精钢与木炭，令密探暗中盯梢",
+        "resource_delta": { "silver": -180, "refined_steel": 45, "charcoal": 60 },
+        "hero_affinity_delta": { "HERO_SPY": 10 },
+        "set_flags": ["EVT_007_DONE"]
+      },
+      {
+        "choice_id": "C2_SEIZE_CONTRABAND",
+        "label": "以通敌之嫌扣押全队货物（朝廷猜忌上升）",
+        "resource_delta": { "refined_steel": 70, "food": 60, "suspicion": 18, "morale": -8 },
+        "hero_affinity_delta": { "HERO_SPY": 14, "HERO_GENERAL": -10 },
+        "set_flags": ["EVT_007_DONE", "CARAVAN_SEIZED"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_008_FROZEN_WELL_VEIN",
+    "title": "深井暗泉",
+    "description": "关内工匠在扩凿水井时挖断一层青石岩脉，地下竟涌出带着硫磺微温的暖泉！神机火器娘喜称可引泉融雪暖城，鬼谷毒医却担心泉水含微量寒毒。",
+    "trigger_conditions": {
+      "day_range": [66, 120],
+      "forbidden_flags": ["EVT_008_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_CHANNEL_WARM_SPRING",
+        "label": "修筑石渠引暖泉入关厢，大幅提升全城取暖",
+        "resource_delta": { "stone": -25, "charcoal": 45, "morale": 12 },
+        "hero_affinity_delta": { "HERO_ARTIFICER": 12 },
+        "set_flags": ["EVT_008_DONE", "WARM_SPRING_ACTIVE"],
+        "spatial_influence": {
+          "layer": "WarmthCoverage",
+          "world_center": [128, 0, 168],
+          "world_radius": 38,
+          "delta_center_value": 45
+        }
+      },
+      {
+        "choice_id": "C2_FILTER_MEDICINAL_WELL",
+        "label": "由毒医配药滤泉，兼作军营伤兵汤药源",
+        "resource_delta": { "wood": -20, "wounded": -6, "morale": 8 },
+        "hero_affinity_delta": { "HERO_DOCTOR": 15 },
+        "set_flags": ["EVT_008_DONE"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_009_NORTHERN_ULTIMATUM",
+    "title": "狼旗招降书",
+    "description": "北境万户长派单骑射入一封绑在狼牙箭上的劝降书：许你封王割地，只需今夜升起瓮城千斤铁闸放铁骑入关，否则冬封冰河之日必屠尽城中鸡犬。",
+    "trigger_conditions": {
+      "day_range": [121, 210],
+      "forbidden_flags": ["EVT_009_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_BURN_LETTER_ON_WALL",
+        "label": "当众焚毁降书于城楼烽火，斩断使者马尾逐回",
+        "resource_delta": { "morale": 22, "suspicion": -10 },
+        "hero_affinity_delta": { "HERO_GENERAL": 18, "HERO_MASTER": 12 },
+        "set_flags": ["EVT_009_DONE", "ULTIMATUM_BURNED"]
+      },
+      {
+        "choice_id": "C2_FEIGN_NEGOTIATION",
+        "label": "假意周旋拖延十日，暗派密探摸清敌营粮道",
+        "resource_delta": { "silver": -80, "suspicion": 14, "food": 55 },
+        "hero_affinity_delta": { "HERO_SPY": 20, "HERO_GENERAL": -8 },
+        "set_flags": ["EVT_009_DONE", "ENEMY_SUPPLY_MAPPED"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_010_AUTUMN_TAX_EDICT",
+    "title": "京师催粮诏",
+    "description": "秋霜初降，京城户部竟遣驿使飞骑传诏：称东南水患，命雁门关抽调半数秋收军粮南运救急，违抗者以拥兵自重论处。",
+    "trigger_conditions": {
+      "day_range": [211, 275],
+      "forbidden_flags": ["EVT_010_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_SEND_HALF_GRAIN",
+        "label": "忍痛拨粮南运，换取朝廷暂缓猜忌",
+        "resource_delta": { "food": -75, "suspicion": -22, "morale": -14 },
+        "set_flags": ["EVT_010_DONE"]
+      },
+      {
+        "choice_id": "C2_DEFY_EDICT_FOR_PASS",
+        "label": "据实回奏死守边粮：关若破，京师安在！",
+        "resource_delta": { "suspicion": 26, "morale": 18 },
+        "hero_affinity_delta": { "HERO_GENERAL": 15, "HERO_ARTIFICER": 12 },
+        "set_flags": ["EVT_010_DONE", "TAX_EDICT_DEFIED"]
+      }
+    ]
+  },
+  {
+    "event_id": "EVT_011_DEEP_WINTER_LIQUOR",
+    "title": "朔雪分烈酒",
+    "description": "腊月极寒突袭，温度骤降零下二十五度，冰河彻底封冻！城头守卒十指僵硬几欲握不住强弩，酒窖里只剩最后三十坛塞北烧刀子。",
+    "trigger_conditions": {
+      "day_range": [276, 329],
+      "forbidden_flags": ["EVT_011_DONE"]
+    },
+    "choices": [
+      {
+        "choice_id": "C1_SHARE_WITH_WALL_GARRISON",
+        "label": "全部搬上城头与士卒共饮，点亮全城取暖火盆",
+        "resource_delta": { "charcoal": -35, "morale": 24 },
+        "hero_affinity_delta": { "HERO_GENERAL": 16, "HERO_DOCTOR": 10 },
+        "set_flags": ["EVT_011_DONE", "GARRISON_WARMED"]
+      },
+      {
+        "choice_id": "C2_BREW_ALCOHOL_FIREBOMB",
+        "label": "留半数由火器娘蒸馏为猛火油弹，迎击冰河铁骑",
+        "resource_delta": { "refined_steel": 30, "morale": 6 },
+        "hero_affinity_delta": { "HERO_ARTIFICER": 18 },
+        "set_flags": ["EVT_011_DONE", "FIREBOMB_STOCKPILED"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "wave_id": "WAVE_01_SCOUTS",
+    "trigger_day": 1,
+    "trigger_shichen": "Xu",
+    "title": "第一夜 · 北境游骑夜探冰谷",
+    "squad_count": 1,
+    "units_per_squad": 16,
+    "stance": "Loose",
+    "spawn_position": [128, 0.85, 22],
+    "target_position": [128, 12.85, 146],
+    "move_speed": 5.2,
+    "attack_power": 18
+  },
+  {
+    "wave_id": "WAVE_02_VANGUARD",
+    "trigger_day": 2,
+    "trigger_shichen": "You",
+    "title": "第二日黄昏 · 铁骑先锋强冲瓮城",
+    "squad_count": 2,
+    "units_per_squad": 18,
+    "stance": "WedgeCharge",
+    "spawn_position": [120, 0.85, 20],
+    "target_position": [128, 12.85, 148],
+    "move_speed": 5.6,
+    "attack_power": 24
+  },
+  {
+    "wave_id": "WAVE_03_NIGHT_RAID",
+    "trigger_day": 3,
+    "trigger_shichen": "Zi",
+    "title": "第三夜子时 · 寒风偷袭绝壁坡道",
+    "squad_count": 2,
+    "units_per_squad": 20,
+    "stance": "WedgeCharge",
+    "spawn_position": [134, 0.85, 24],
+    "target_position": [128, 28.85, 226],
+    "move_speed": 5.8,
+    "attack_power": 28
+  },
+  {
+    "wave_id": "WAVE_04_FROZEN_CROSSING",
+    "trigger_day": 4,
+    "trigger_shichen": "Yin",
+    "title": "第四夜寅时 · 重甲铁骑强渡冰河",
+    "squad_count": 3,
+    "units_per_squad": 20,
+    "stance": "WedgeCharge",
+    "spawn_position": [128, 0.85, 58],
+    "target_position": [128, 12.85, 150],
+    "move_speed": 6.0,
+    "attack_power": 32
+  },
+  {
+    "wave_id": "WAVE_05_FINAL_ASSAULT",
+    "trigger_day": 5,
+    "trigger_shichen": "Xu",
+    "title": "第五夜决战 · 朔北狼王大军总攻",
+    "squad_count": 3,
+    "units_per_squad": 24,
+    "stance": "WedgeCharge",
+    "spawn_position": [128, 0.85, 18],
+    "target_position": [128, 28.85, 232],
+    "move_speed": 6.2,
+    "attack_power": 38
+  }
+]
