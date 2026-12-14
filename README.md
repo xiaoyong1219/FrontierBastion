@@ -19,11 +19,22 @@
 
 ## 在新电脑上运行
 
-1. 使用 **Unity Hub** 打开 `UnityProject/`（推荐 **Unity 6000.7.0f1** 或兼容 Unity 6 LTS 版本，建议使用独立显卡以获得流畅 60fps 体验）。
-2. 如不需要本地 MCP 插件，可从 `UnityProject/Packages/manifest.json` 移除 `com.gamelovers.mcp-unity` 一行。
-3. 打开场景 `Assets/_Project/Scenes/YanmenPass_Greybox.unity`，点击顶部菜单：
-   - `FrontierBastion -> 阶段三 -> 生成三层立体雁门雪关灰盒场景`（如因 `.gitignore` 排除了 237MB 的 `fir_tree_01_2k.fbx`，程序会自动无缝回退至轻量级程序化垂枝松树，帧率提升数倍！）。
-4. 按 **Play** 即可试玩：
+1. 克隆仓库（含 Git LFS 混元 3D 角色贴图与全部 7 座 Blender 宋式古建模型）：
+   ```powershell
+   git lfs install
+   git clone git@github.com:xiaoyong1219/FrontierBastion.git
+   ```
+2. （可选但推荐）一键从 PolyHaven CC0 官方 CDN 拉取 2K 地表/城砖 PBR 贴图、4K 实拍天空盒与扫描巨石/冷杉：
+   ```powershell
+   node Tools/download_polyhaven_assets.mjs
+   # 若电脑为核显/轻薄本，可加 --no-fir 跳过 237MB 高模扫描冷杉以保持高帧率：
+   node Tools/download_polyhaven_assets.mjs --no-fir
+   ```
+3. 使用 **Unity Hub** 打开 `UnityProject/`（推荐 **Unity 6000.7.0f1** 或兼容 Unity 6 LTS 版本，建议使用独立显卡以获得流畅 60fps 体验）。
+4. 如不需要本地 MCP 插件，可从 `UnityProject/Packages/manifest.json` 移除 `com.gamelovers.mcp-unity` 一行。
+5. 打开场景 `Assets/_Project/Scenes/YanmenPass_Greybox.unity`，点击顶部菜单：
+   - `FrontierBastion -> 阶段三 -> 生成三层立体雁门雪关灰盒场景`
+6. 按 **Play** 即可试玩：
    - 右键拖拽 360° 旋转视角，WASD/滚轮平移缩放；
    - 点击左下角实时小地图直飞任意坐标；
    - 点击右下角手绘城建图标种田/打井/建塔；

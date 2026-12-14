@@ -49,13 +49,18 @@ Tools/mcp-unity/
 ArtRaw/
 
 # ========================
-# Oversized Raw Source FBXs & 4K Binary Media Caches (keep repo lean & fast to clone/push)
+# Unity Crash Recovery & Redundant / CDN-Fetchable Raw Binaries
+# (All 7 Blender FBXs, 4 Hunyuan3D baked LOD meshes + PBR Albedo/Normal textures ARE in Git/LFS!
+#  Run `node Tools/download_polyhaven_assets.mjs` on a new PC to fetch free CC0 PolyHaven HDRI/PBR/Trees.)
 # ========================
 UnityProject/Assets/_Recovery/
 UnityProject/Assets/_Recovery.meta
-UnityProject/Assets/_Project/Models/PolyHavenNature/
 UnityProject/Assets/_Project/Models/Hunyuan3D/*.fbx
-UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/
+UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/**/*_metallic.png
+UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/**/*_metallic.png.meta
+UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/**/*_roughness.png
+UnityProject/Assets/_Project/Models/Hunyuan3D/Textures/**/*_roughness.png.meta
+UnityProject/Assets/_Project/Models/PolyHavenNature/
 UnityProject/Assets/_Project/GeneratedArt/HDRI/
 UnityProject/Assets/_Project/GeneratedArt/PBR/
 
